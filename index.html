@@ -40,7 +40,15 @@
     "sameAs": [
       "https://github.com/LightObs24",
       "https://www.linkedin.com/in/lumiere-miyakudi-47663a457/",
-      "https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d"
+      "https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d",
+      "https://www.instagram.com/l_miyakudi/",
+      "https://x.com/l_miyakudi",
+      "https://www.threads.net/@l_miyakudi",
+      "https://www.tiktok.com/@l_miyakudi",
+      "https://www.facebook.com/l.miyakudi",
+      "https://www.snapchat.com/add/l_miyakudi",
+      "https://t.me/l_miyakudi",
+      "https://www.reddit.com/user/l_miyakudi/"
     ]
   }
   </script>
@@ -72,7 +80,6 @@
       position: relative;
     }
 
-    /* Fond ambiant doux + grille subtile */
     .ambient {
       position: fixed;
       inset: 0;
@@ -270,7 +277,36 @@
     }
     .card p { font-size: 0.94rem; color: var(--muted); }
 
-    /* Reveal fluide */
+    .socials-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .social-pill span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .social-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -286,7 +322,7 @@
       html { scroll-behavior: auto; }
       .orb, .badge::before { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
-      .panel, .card, .btn { transition: none; }
+      .panel, .card, .btn, .social-pill { transition: none; }
     }
 
     @media (max-width: 600px) {
@@ -370,6 +406,20 @@
         <h2>Parcours &amp; Excellence</h2>
         <p>Parmi les meilleurs élèves au primaire, puis meilleur en informatique aux humanités avant l’entrée à l’UPC.</p>
       </article>
+    </section>
+
+    <section id="reseaux" class="panel reveal" style="--delay: 360ms;" aria-label="Réseaux sociaux">
+      <div class="section-label">Écosystème &amp; Réseaux (@l_miyakudi)</div>
+      <div class="socials-grid">
+        <a class="social-pill" href="https://www.instagram.com/l_miyakudi/" target="_blank" rel="noopener noreferrer">Instagram <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://x.com/l_miyakudi" target="_blank" rel="noopener noreferrer">X (Twitter) <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.threads.net/@l_miyakudi" target="_blank" rel="noopener noreferrer">Threads <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.tiktok.com/@l_miyakudi" target="_blank" rel="noopener noreferrer">TikTok <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.facebook.com/l.miyakudi" target="_blank" rel="noopener noreferrer">Facebook <span>l.miyakudi</span></a>
+        <a class="social-pill" href="https://www.snapchat.com/add/l_miyakudi" target="_blank" rel="noopener noreferrer">Snapchat <span>l_miyakudi</span></a>
+        <a class="social-pill" href="https://t.me/l_miyakudi" target="_blank" rel="noopener noreferrer">Telegram <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.reddit.com/user/l_miyakudi/" target="_blank" rel="noopener noreferrer">Reddit <span>u/l_miyakudi</span></a>
+      </div>
     </section>
   </main>
 
