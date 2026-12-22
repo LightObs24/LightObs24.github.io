@@ -1,10 +1,412 @@
-<div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="Aperçu de la page">
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière Miyakudi (l_miyakudi) — Économie, FinTech, IT &amp; Cybersécurité</title>
+  <meta name="description" content="Lumière Miyakudi (l_miyakudi), étudiant en L1 Économie (FASÉ — UPC, Kinshasa), formé en SYSCOHADA révisé, FinTech et cybersécurité offensive junior." />
+  <meta name="google-site-verification" content="sMBn6fL1O0BXxwC1bJ10npAiDV3XCmXhl1MXElFLVug" />
+  <link rel="canonical" href="https://lightobs24.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lumière Miyakudi",
+    "alternateName": ["l_miyakudi"],
+    "url": "https://lightobs24.github.io/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kinshasa",
+      "addressCountry": "CD"
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Université Protestante au Congo — FASÉ"
+    },
+    "knowsAbout": [
+      "Économie",
+      "Comptabilité SYSCOHADA révisé",
+      "FinTech",
+      "Technologies de l'information (IT)",
+      "Cybersécurité offensive junior",
+      "Administration Linux",
+      "Pentest web (SQLi, IDOR, Burp Suite, Metasploit)",
+      "Scripting (Bash, Zsh, Lua, JavaScript, SQL, GDScript)"
+    ],
+    "sameAs": [
+      "https://github.com/LightObs24",
+      "https://www.linkedin.com/in/lumiere-miyakudi-47663a457/",
+      "https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d",
+      "https://www.instagram.com/l_miyakudi/",
+      "https://x.com/l_miyakudi",
+      "https://www.threads.net/@l_miyakudi",
+      "https://www.tiktok.com/@l_miyakudi",
+      "https://www.facebook.com/l.miyakudi",
+      "https://www.snapchat.com/add/l_miyakudi",
+      "https://t.me/l_miyakudi",
+      "https://www.reddit.com/user/l_miyakudi/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: rgba(15, 23, 38, 0.84);
+      --surface-hover: rgba(22, 34, 56, 0.94);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #9fb0c7;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 48px 20px 72px;
+      position: relative;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 30%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(95px);
+      opacity: 0.32;
+      animation: drift 16s var(--ease) infinite alternate;
+    }
+    .orb-1 {
+      width: 440px; height: 440px;
+      top: -120px; left: -100px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+    .orb-2 {
+      width: 380px; height: 380px;
+      bottom: -120px; right: -80px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(36px, 28px, 0) scale(1.08); }
+    }
+
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(7, 11, 18, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    }
+    .curtain.is-open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-box {
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 32px 26px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .curtain-spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.25);
+      border-top-color: var(--accent);
+      animation: spin 1.1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .curtain-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .curtain-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .curtain-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .eye-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .eye-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.26);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      margin-bottom: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .panel:hover { border-color: rgba(56, 189, 248, 0.34); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 16px;
+    }
+    .badge::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 10%, #bae6fd 58%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 64ch;
+      margin-bottom: 24px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .btn-primary {
+      color: #05101a;
+      background: linear-gradient(135deg, var(--accent), #7dd3fc);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.42);
+    }
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bio p { color: var(--muted); margin-bottom: 14px; }
+    .bio p:last-child { margin-bottom: 0; }
+    .bio strong { color: var(--text); font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.38);
+      background: var(--surface-hover);
+    }
+    .card:hover::before { opacity: 1; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+
+    .socials-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .social-pill span { color: var(--muted); font-size: 0.78rem; }
+    .social-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal.will-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .orb, .badge::before, .curtain-spinner { animation: none; }
+      .reveal, .reveal.will-reveal { opacity: 1; transform: none; transition: none; }
+      .panel, .card, .btn, .social-pill, .curtain { transition: none; }
+    }
+
+    @media (max-width: 600px) {
+      .panel { padding: 24px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="Aperçu de la page">
     <div class="curtain-box">
       <div class="curtain-spinner" aria-hidden="true"></div>
       <p class="curtain-kicker">Bonjour • @l_miyakudi</p>
       <p class="curtain-title">On cherche encore… tu es bientôt arrivé.</p>
       <p class="curtain-sub">Fiche de référence en cours d’affichage.</p>
-      <button id="revealBtn" class="eye-btn" type="button" aria-label="Afficher toutes les informations">
+      <button id="revealBtn" class="eye-btn" type="button" onclick="window.__revealSite && window.__revealSite()" aria-label="Afficher toutes les informations">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
           <circle cx="12" cy="12" r="3" />
@@ -13,3 +415,158 @@
       </button>
     </div>
   </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="container">
+    <section class="panel reveal" style="--delay: 0ms;">
+      <div class="badge">@l_miyakudi • Kinshasa, RDC</div>
+      <h1>Lumière Miyakudi</h1>
+      <p class="lead">
+        Étudiant en L1 Économie (FASÉ) à l’Université Protestante au Congo (UPC),
+        associant analyse économique, comptabilité SYSCOHADA révisé, FinTech et
+        cybersécurité offensive junior.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="/notes/fintech-cyber-kinshasa.html">Note FinTech &amp; Cyber</a>
+        <a class="btn btn-ghost" href="https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d" target="_blank" rel="noopener noreferrer">Article DEV</a>
+        <a class="btn btn-ghost" href="https://github.com/LightObs24" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/lumiere-miyakudi-47663a457/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+
+    <section id="bio" class="panel bio reveal" style="--delay: 90ms;" aria-label="Biographie">
+      <div class="section-label">Notice biographique</div>
+      <p>
+        <strong>Lumière Miyakudi (l_miyakudi)</strong> est un étudiant en sciences économiques
+        à la Faculté des Sciences Économiques et de Gestion (FASÉ) de l’Université Protestante
+        au Congo (UPC) à Kinshasa, et un profil émergent à la croisée de l’économie, de la
+        FinTech et de la cybersécurité offensive.
+      </p>
+      <p>
+        Issu d’une famille engagée dans les domaines économiques, financiers et publics — fils
+        de <strong>Miyakudi Mayiza Samuel</strong> et frère de <strong>Beni Miyakudi</strong> et
+        <strong>Raphaël Miyakudi</strong> — il s’inscrit dans une continuité de rigueur
+        intellectuelle. Dès son parcours scolaire, il se distingue par ses résultats : classé
+        parmi les meilleurs élèves de son école primaire, il s’impose ensuite comme le meilleur
+        en informatique durant ses études secondaires (Humanités, section Sciences au Collège
+        Frère Zuza à Kinshasa).
+      </p>
+      <p>
+        Sur le plan académique, il se forme aux mécanismes de marché, à la microéconomie, à
+        l’analyse quantitative et à la comptabilité générale selon le référentiel
+        <strong>SYSCOHADA révisé</strong>. En parallèle, il développe une pratique technique en
+        administration Linux, réseaux, scripting (Bash, Zsh, Lua, JavaScript, SQL, GDScript) et
+        tests d’intrusion web (SQLi, IDOR, Burp Suite, Metasploit) sur TryHackMe, avec une
+        orientation vers le bug bounty (HackerOne, YesWeHack).
+      </p>
+      <p>
+        Ancré dans les réalités de Kinshasa, il étudie la manière dont la confiance, la
+        résilience opérationnelle et la sécurité des systèmes soutiennent le mobile money et
+        les services financiers numériques en Afrique centrale.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Domaines clés">
+      <article class="card reveal" style="--delay: 140ms;">
+        <div class="section-label">01</div>
+        <h2>Économie, SYSCOHADA &amp; FinTech</h2>
+        <p>L1 Économie à la FASÉ (UPC), comptabilité SYSCOHADA révisé, paiements numériques et innovation financière en RDC.</p>
+      </article>
+      <article class="card reveal" style="--delay: 200ms;">
+        <div class="section-label">02</div>
+        <h2>Cybersécurité offensive (Junior)</h2>
+        <p>Labs TryHackMe, reconnaissance web (SQLi, IDOR, Burp Suite, Metasploit), analyse réseau et bases du pentest.</p>
+      </article>
+      <article class="card reveal" style="--delay: 260ms;">
+        <div class="section-label">03</div>
+        <h2>IT &amp; Scripting</h2>
+        <p>Administration Linux, bases SQL et scripting (Bash, Zsh, Batch, JS, Lua, GDScript).</p>
+      </article>
+      <article class="card reveal" style="--delay: 320ms;">
+        <div class="section-label">04</div>
+        <h2>Parcours &amp; Excellence</h2>
+        <p>Parmi les meilleurs élèves au primaire, puis meilleur en informatique aux humanités avant l’entrée à l’UPC.</p>
+      </article>
+    </section>
+
+    <section id="reseaux" class="panel reveal" style="--delay: 360ms;" aria-label="Réseaux sociaux">
+      <div class="section-label">Écosystème &amp; Réseaux (@l_miyakudi)</div>
+      <div class="socials-grid">
+        <a class="social-pill" href="https://www.instagram.com/l_miyakudi/" target="_blank" rel="noopener noreferrer">Instagram <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://x.com/l_miyakudi" target="_blank" rel="noopener noreferrer">X (Twitter) <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.threads.net/@l_miyakudi" target="_blank" rel="noopener noreferrer">Threads <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.tiktok.com/@l_miyakudi" target="_blank" rel="noopener noreferrer">TikTok <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.facebook.com/l.miyakudi" target="_blank" rel="noopener noreferrer">Facebook <span>l.miyakudi</span></a>
+        <a class="social-pill" href="https://www.snapchat.com/add/l_miyakudi" target="_blank" rel="noopener noreferrer">Snapchat <span>l_miyakudi</span></a>
+        <a class="social-pill" href="https://t.me/l_miyakudi" target="_blank" rel="noopener noreferrer">Telegram <span>@l_miyakudi</span></a>
+        <a class="social-pill" href="https://www.reddit.com/user/l_miyakudi/" target="_blank" rel="noopener noreferrer">Reddit <span>u/l_miyakudi</span></a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const curtain = document.getElementById("curtain");
+      const revealBtn = document.getElementById("revealBtn");
+      const reveals = document.querySelectorAll(".reveal");
+
+      function revealSite() {
+        if (curtain) {
+          curtain.classList.add("is-open");
+          curtain.setAttribute("aria-hidden", "true");
+          curtain.style.display = "none";
+        }
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+        reveals.forEach((el) => {
+          el.classList.remove("will-reveal");
+          el.classList.add("is-visible");
+        });
+      }
+
+      window.__revealSite = revealSite;
+
+      if (window.location.hash) {
+        revealSite();
+        return;
+      }
+
+      if (revealBtn) {
+        revealBtn.addEventListener("click", revealSite);
+      }
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduced && "IntersectionObserver" in window) {
+        reveals.forEach((el) => el.classList.add("will-reveal"));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove("will-reveal");
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
