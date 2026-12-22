@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumière Miyakudi (l_miyakudi) — Économie, FinTech, IT & Cybersécurité</title>
-  <meta name="description" content="Site officiel de Lumière Miyakudi (l_miyakudi), étudiant en économie à l'UPC à Kinshasa, formé en parallèle en IT et cybersécurité junior, orienté FinTech." />
+  <title>Lumière Miyakudi (l_miyakudi) — Économie, FinTech, IT &amp; Cybersécurité</title>
+  <meta name="description" content="Lumière Miyakudi (l_miyakudi), étudiant en L1 Économie (FASÉ — UPC, Kinshasa), formé en SYSCOHADA révisé, FinTech et cybersécurité offensive junior." />
   <meta name="google-site-verification" content="sMBn6fL1O0BXxwC1bJ10npAiDV3XCmXhl1MXElFLVug" />
+  <link rel="canonical" href="https://lightobs24.github.io/" />
 
   <script type="application/ld+json">
   {
@@ -21,19 +22,22 @@
     },
     "affiliation": {
       "@type": "CollegeOrUniversity",
-      "name": "Université Protestante au Congo (UPC)"
+      "name": "Université Protestante au Congo — FASÉ"
     },
     "knowsAbout": [
       "Économie",
+      "Comptabilité SYSCOHADA révisé",
       "FinTech",
       "Technologies de l'information (IT)",
-      "Cybersécurité junior",
-      "Pentest web",
-      "Scripting (Bash, Lua, JavaScript, SQL)"
+      "Cybersécurité offensive junior",
+      "Administration Linux",
+      "Pentest web (SQLi, IDOR, Burp Suite, Metasploit)",
+      "Scripting (Bash, Zsh, Lua, JavaScript, SQL, GDScript)"
     ],
     "sameAs": [
       "https://github.com/LightObs24",
-      "https://www.linkedin.com/in/lumiere-miyakudi-47663a457/"
+      "https://www.linkedin.com/in/lumiere-miyakudi-47663a457/",
+      "https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d"
     ]
   }
   </script>
@@ -46,16 +50,16 @@
       --muted: #9aa7bd;
       --accent: #38bdf8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 40px 20px;
     }
-    .container { max-width: 780px; margin: 0 auto; }
-    .hero {
+    .container { max-width: 820px; margin: 0 auto; }
+    .hero, .bio {
       background: var(--card);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px;
@@ -70,11 +74,13 @@
       margin-bottom: 10px;
     }
     h1 { font-size: 2rem; margin-bottom: 10px; }
-    p { color: var(--muted); margin-bottom: 16px; }
+    h2 { font-size: 1.15rem; margin-bottom: 10px; }
+    p { color: var(--muted); margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
     .links a {
       display: inline-block;
-      margin-right: 12px;
-      margin-top: 6px;
+      margin-right: 10px;
+      margin-top: 8px;
       color: var(--bg);
       background: var(--accent);
       text-decoration: none;
@@ -84,8 +90,9 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
+      margin-bottom: 24px;
     }
     .card {
       background: var(--card);
@@ -103,33 +110,65 @@
       <h1>Lumière Miyakudi</h1>
       <p>
         Étudiant en L1 Économie (FASÉ) à l’Université Protestante au Congo (UPC),
-        poursuivant en parallèle un parcours en IT et cybersécurité junior.
-        Orienté vers la FinTech, l'économie numérique et la sécurisation des systèmes.
+        associant analyse économique, comptabilité SYSCOHADA révisé, FinTech et
+        cybersécurité offensive junior.
       </p>
       <div class="links">
         <a href="https://github.com/LightObs24" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/lumiere-miyakudi-47663a457/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="/notes/fintech-cyber-kinshasa.html">Note FinTech &amp; Cyber</a>
-        
+        <a href="https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d" target="_blank" rel="noopener noreferrer">Article DEV</a>
       </div>
+    </section>
+
+    <section id="bio" class="bio" aria-label="Biographie">
+      <h2>Notice biographique</h2>
+      <p>
+        <strong>Lumière Miyakudi (l_miyakudi)</strong> est un étudiant en sciences économiques
+        à la Faculté des Sciences Économiques et de Gestion (FASÉ) de l’Université Protestante
+        au Congo (UPC) à Kinshasa, et un profil émergent à la croisée de l’économie, de la
+        FinTech et de la cybersécurité offensive.
+      </p>
+      <p>
+        Issu d’une famille engagée dans les domaines économiques, financiers et publics — fils
+        de <strong>Miyakudi Mayiza Samuel</strong> et frère de <strong>Beni Miyakudi</strong> et
+        <strong>Raphaël Miyakudi</strong> — il s’inscrit dans une continuité de rigueur
+        intellectuelle. Dès son parcours scolaire, il se distingue par ses résultats : classé
+        parmi les meilleurs élèves de son école primaire, il s’impose ensuite comme le meilleur
+        en informatique durant ses études secondaires (Humanités, section Sciences au Collège
+        Frère Zuza à Kinshasa).
+      </p>
+      <p>
+        Sur le plan académique, il se forme aux mécanismes de marché, à la microéconomie, à
+        l’analyse quantitative et à la comptabilité générale selon le référentiel
+        <strong>SYSCOHADA révisé</strong>. En parallèle, il développe une pratique technique en
+        administration Linux, réseaux, scripting (Bash, Zsh, Lua, JavaScript, SQL, GDScript) et
+        tests d’intrusion web (SQLi, IDOR, Burp Suite, Metasploit) sur TryHackMe, avec une
+        orientation vers le bug bounty (HackerOne, YesWeHack).
+      </p>
+      <p>
+        Ancré dans les réalités de Kinshasa, il étudie la manière dont la confiance, la
+        résilience opérationnelle et la sécurité des systèmes soutiennent le mobile money et
+        les services financiers numériques en Afrique centrale.
+      </p>
     </section>
 
     <section class="grid">
       <article class="card">
-        <h2>Économie & FinTech</h2>
-        <p>Études en sciences économiques à l'UPC, avec un intérêt particulier pour la FinTech, les paiements numériques et l'innovation financière en RDC.</p>
+        <h2>Économie, SYSCOHADA &amp; FinTech</h2>
+        <p>L1 Économie à la FASÉ (UPC), comptabilité SYSCOHADA révisé, paiements numériques et innovation financière en RDC.</p>
       </article>
       <article class="card">
-        <h2>Cybersécurité (Junior)</h2>
-        <p>Apprentissage offensif et défensif : labs TryHackMe, recon web, analyse réseau et fondamentaux du pentest.</p>
+        <h2>Cybersécurité offensive (Junior)</h2>
+        <p>Labs TryHackMe, reconnaissance web (SQLi, IDOR, Burp Suite, Metasploit), analyse réseau et bases du pentest.</p>
       </article>
       <article class="card">
-        <h2>IT & Scripting</h2>
-        <p>Formation parallèle en informatique, administration système, bases de données SQL et scripting (Bash, Batch, JS, Lua, GDScript).</p>
+        <h2>IT &amp; Scripting</h2>
+        <p>Administration Linux, bases SQL et scripting (Bash, Zsh, Batch, JS, Lua, GDScript).</p>
       </article>
       <article class="card">
-        <h2>Parcours Académique</h2>
-        <p>Distingué parmi les meilleurs élèves de sa promotion au cycle primaire, puis parcours scientifique avant l'entrée en faculté d'économie.</p>
+        <h2>Parcours &amp; Excellence</h2>
+        <p>Parmi les meilleurs élèves au primaire, puis meilleur en informatique aux humanités avant l’entrée à l’UPC.</p>
       </article>
     </section>
   </main>
