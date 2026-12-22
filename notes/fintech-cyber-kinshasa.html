@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FinTech et cybersécurité junior à Kinshasa — Lumière Miyakudi</title>
-  <meta name="description" content="Note de Lumière Miyakudi (l_miyakudi), étudiant en économie à l'UPC, sur la convergence entre FinTech, IT et cybersécurité junior en RDC." />
+  <meta name="description" content="Note de Lumière Miyakudi (l_miyakudi), étudiant en L1 Économie (FASÉ — UPC), sur la convergence entre SYSCOHADA révisé, FinTech, IT et cybersécurité junior en RDC." />
+  <link rel="canonical" href="https://lightobs24.github.io/notes/fintech-cyber-kinshasa.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -14,54 +18,319 @@
     "author": {
       "@type": "Person",
       "name": "Lumière Miyakudi",
-      "alternateName": "l_miyakudi",
+      "alternateName": ["l_miyakudi"],
       "url": "https://lightobs24.github.io/"
     },
+    "publisher": {
+      "@type": "Person",
+      "name": "Lumière Miyakudi",
+      "url": "https://lightobs24.github.io/"
+    },
+    "mainEntityOfPage": "https://lightobs24.github.io/notes/fintech-cyber-kinshasa.html",
     "datePublished": "2026-12-20",
+    "dateModified": "2026-12-22",
     "inLanguage": "fr"
   }
   </script>
 
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0f17;
-      color: #eef2f7;
-      line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 40px 20px;
+    :root {
+      --bg: #070b12;
+      --surface: rgba(15, 23, 38, 0.84);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #9fb0c7;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    a { color: #38bdf8; }
-    h1 { font-size: 1.9rem; margin-bottom: 8px; }
-    .meta { color: #9aa7bd; font-size: 0.9rem; margin-bottom: 24px; }
-    h2 { font-size: 1.2rem; margin: 24px 0 8px; }
-    p { color: #cbd5e1; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 44px 20px 80px;
+      position: relative;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 30%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(95px);
+      opacity: 0.3;
+      animation: drift 16s var(--ease) infinite alternate;
+    }
+    .orb-1 {
+      width: 420px; height: 420px;
+      top: -120px; left: -100px;
+      background: radial-gradient(circle, var(--accent), transparent 70%);
+    }
+    .orb-2 {
+      width: 360px; height: 360px;
+      bottom: -120px; right: -80px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(32px, 24px, 0) scale(1.07); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .back-link:hover { transform: translateX(-3px); color: #bae6fd; }
+
+    .article-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .article-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.1), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+    .article-panel:hover::before { opacity: 1; }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.1rem, 4.6vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(120deg, #ffffff 10%, #bae6fd 58%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapo {
+      font-size: 1.04rem;
+      color: var(--text);
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 0 14px 14px 0;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 30px 0 10px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+    p strong { color: var(--text); font-weight: 600; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.will-reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .orb { animation: none; }
+      .reveal, .reveal.will-reveal { opacity: 1; transform: none; transition: none; }
+      .article-panel::before, .back-link { transition: none; }
+    }
+
+    @media (max-width: 600px) {
+      .article-panel { padding: 24px; border-radius: 18px; }
+    }
   </style>
 </head>
 <body>
-  <p><a href="/">← Retour au profil de Lumière Miyakudi</a></p>
-  <article>
-    <h1>FinTech et cybersécurité junior à Kinshasa : enjeux et fondations</h1>
-    <div class="meta">Par Lumière Miyakudi (l_miyakudi) • L1 Économie (FASÉ — UPC) • Décembre 2026</div>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
-    <h2>1. Pourquoi l’économie et la sécurité ne sont plus séparées</h2>
-    <p>
-      Les services financiers numériques reposent sur des flux continus, des API et des identités utilisateurs.
-      Comprendre la macroéconomie et les usages locaux ne suffit plus : il faut aussi savoir comment une application ou un réseau peut être exposé.
-    </p>
+  <main class="container">
+    <a class="back-link" href="/">← Retour au profil de Lumière Miyakudi</a>
 
-    <h2>2. Ce que couvre une approche IT + cybersécurité junior</h2>
-    <p>
-      En parallèle de la faculté, la pratique sur Linux, l’analyse réseau, la structuration SQL et les labs de sécurité web
-      permet de relier les décisions produit aux risques opérationnels réels.
-    </p>
+    <article class="article-panel reveal">
+      <div class="kicker">Note technique • @l_miyakudi</div>
+      <h1>FinTech et cybersécurité junior à Kinshasa : enjeux et fondations</h1>
+      <div class="meta">Par Lumière Miyakudi (l_miyakudi) • L1 Économie (FASÉ — UPC) • Décembre 2026</div>
 
-    <h2>3. Priorités concrètes pour la RDC</h2>
-    <p>
-      Résilience des accès, hygiène d’authentification, documentation claire des scripts et sensibilisation continue
-      restent les leviers les plus rentables avant même des architectures complexes.
-    </p>
-  </article>
+      <p class="chapo">
+        À Kinshasa, la monnaie ne dort plus dans un coffre : elle circule dans des files d’attente réseau,
+        des passerelles USSD, des API mobiles et des habitudes quotidiennes. Chaque transfert réussi repose sur
+        un pari silencieux — celui que l’infrastructure tiendra et que l’identité de celui qui envoie n’a pas été détournée en route.
+      </p>
+
+      <h2>1. Pourquoi l’économie et la sécurité ne sont plus séparées</h2>
+      <p>
+        Les services financiers numériques reposent sur des flux continus, des API et des identités utilisateurs.
+        Comprendre la macroéconomie, l’élasticité de la demande ou les usages locaux ne suffit plus : il faut aussi
+        savoir comment une application, un endpoint ou un réseau peut être exposé.
+      </p>
+      <p>
+        Dans l’espace OHADA et sur le terrain congolais, la rigueur comptable — notamment les principes du
+        <strong>SYSCOHADA révisé</strong> — exige une traçabilité irréprochable des écritures et des soldes.
+        Or, à l’ère du temps réel, une faille d’autorisation, un jeton mal protégé ou une désynchronisation d’API
+        ne crée pas seulement un bug technique : elle produit un écart de confiance, un litige de réconciliation et,
+        parfois, un retour massif vers le cash.
+      </p>
+
+      <h2>2. Ce que couvre une approche IT + cybersécurité junior</h2>
+      <p>
+        En parallèle de la faculté, la pratique sur <strong>Linux</strong>, l’analyse réseau, la structuration
+        <strong>SQL</strong> et les labs de sécurité web permet de relier les décisions produit aux risques opérationnels réels.
+        Là où un tableur décrit le résultat, l’observation des paquets et des requêtes montre ce qui se passe sous le capot.
+      </p>
+      <p>
+        Adopter une posture de cybersécurité offensive junior — comprendre les logiques d’exposition (erreurs de contrôle
+        d’accès, injections, configurations fragiles), vérifier les hypothèses et documenter les failles reproductibles —
+        apprend surtout à lire un système financier comme un écosystème vivant, où chaque raccourci technique a un coût différé.
+      </p>
+
+      <h2>3. Priorités concrètes pour la RDC</h2>
+      <p>
+        Résilience des accès, hygiène d’authentification, documentation claire des scripts et sensibilisation continue
+        restent les leviers les plus rentables avant même des architectures complexes. Sur le terrain, la majorité des
+        chocs ne viennent pas d’un scénario cinématographique, mais d’un secret mal isolé, d’une procédure absente ou
+        d’un utilisateur poussé à l’erreur.
+      </p>
+      <p>
+        Construire une FinTech crédible à Kinshasa suppose donc une double discipline : la lucidité de l’économiste sur
+        les incitations et la tenue du technicien sur les frontières. C’est à cette intersection — entre valeur, norme et
+        défense — que se joue la suite.
+      </p>
+
+      <div class="footer-links">
+        <a href="/">← Retour au profil</a>
+        <a href="https://dev.to/lumiere_miyakudi/fintech-et-cybersecurite-a-kinshasa-enjeux-et-realites-vus-dune-fac-deconomie-54d" target="_blank" rel="noopener noreferrer">Lire sur DEV Community</a>
+        <a href="https://github.com/LightObs24" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const panel = document.querySelector(".article-panel");
+      const reveals = document.querySelectorAll(".reveal");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!reduced && "IntersectionObserver" in window) {
+        reveals.forEach((el) => el.classList.add("will-reveal"));
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove("will-reveal");
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      if (panel) {
+        panel.addEventListener("pointermove", (e) => {
+          const rect = panel.getBoundingClientRect();
+          panel.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          panel.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
